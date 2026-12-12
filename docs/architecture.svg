@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="780" viewBox="0 0 1260 780" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c62828"/>
+    </marker>
+    <style>
+      .box{fill:#ffffff;stroke:#1f3a5f;stroke-width:2;rx:12}
+      .t{font-size:17px;font-weight:700;fill:#1f3a5f}
+      .s{font-size:13px;fill:#37474f}
+      .l{font-size:12px;fill:#1f3a5f;font-weight:600}
+      .lg{font-size:12px;fill:#2e7d32;font-weight:600}
+      .lr{font-size:12px;fill:#c62828;font-weight:600}
+      .zone{font-size:14px;font-weight:700;letter-spacing:.5px}
+    </style>
+  </defs>
+
+  <rect width="1260" height="780" fill="#f7f9fc"/>
+  <text x="630" y="40" text-anchor="middle" font-size="24" font-weight="800" fill="#1f3a5f">INQAD: system architecture</text>
+
+  <!-- Online zone -->
+  <rect x="30" y="62" width="1200" height="300" rx="16" fill="#eef3fb" stroke="#90a4c4" stroke-dasharray="6 5"/>
+  <text x="50" y="86" class="zone" fill="#1f3a5f">ONLINE: INTERNET</text>
+  <!-- Offline zone -->
+  <rect x="30" y="420" width="1200" height="330" rx="16" fill="#eef7ee" stroke="#8bbf8e" stroke-dasharray="6 5"/>
+  <text x="50" y="730" class="zone" fill="#2e7d32">OFFLINE: BLUETOOTH LE MESH (NO INTERNET NEEDED)</text>
+
+  <rect class="box" x="60" y="110" width="300" height="200" rx="12"/>
+  <text x="210" y="142" text-anchor="middle" class="t">Website</text>
+  <text x="210" y="162" text-anchor="middle" class="s">React 18 · Vite · Leaflet</text>
+  <text x="210" y="196" text-anchor="middle" class="s">Association portal</text>
+  <text x="210" y="216" text-anchor="middle" class="s">(stock, assignments, deliveries)</text>
+  <text x="210" y="246" text-anchor="middle" class="s">APC admin dashboard</text>
+  <text x="210" y="266" text-anchor="middle" class="s">(SOS queue + map, beneficiaries,</text>
+  <text x="210" y="286" text-anchor="middle" class="s">association approval, statistics)</text>
+
+  <rect class="box" x="480" y="110" width="300" height="200" rx="12"/>
+  <text x="630" y="142" text-anchor="middle" class="t">INQAD API</text>
+  <text x="630" y="162" text-anchor="middle" class="s">FastAPI · SQLAlchemy 2 · Alembic</text>
+  <text x="630" y="196" text-anchor="middle" class="s">/api/v1 · JWT + rotating refresh</text>
+  <text x="630" y="216" text-anchor="middle" class="s">SMS OTP sign-in (mobile)</text>
+  <text x="630" y="246" text-anchor="middle" class="s">profiles · aid requests · SOS</text>
+  <text x="630" y="266" text-anchor="middle" class="s">associations · mesh ingest</text>
+  <text x="630" y="286" text-anchor="middle" class="s">(verifies signatures + receipts)</text>
+
+  <rect class="box" x="900" y="110" width="300" height="88" rx="12"/>
+  <text x="1050" y="142" text-anchor="middle" class="t">Database</text>
+  <text x="1050" y="164" text-anchor="middle" class="s">PostgreSQL (Neon) · SQLite in dev</text>
+  <text x="1050" y="184" text-anchor="middle" class="s">medical data encrypted (Fernet)</text>
+
+  <rect class="box" x="900" y="222" width="300" height="88" rx="12"/>
+  <text x="1050" y="254" text-anchor="middle" class="t">SMS &amp; e-mail</text>
+  <text x="1050" y="276" text-anchor="middle" class="s">Twilio / SMTP</text>
+  <text x="1050" y="296" text-anchor="middle" class="s">(console output in development)</text>
+
+  <line x1="362" y1="210" x2="478" y2="210" stroke="#1f3a5f" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="420" y="198" text-anchor="middle" class="l">HTTPS</text>
+  <text x="420" y="230" text-anchor="middle" class="l">HttpOnly cookie</text>
+  <line x1="782" y1="154" x2="898" y2="154" stroke="#1f3a5f" stroke-width="2" marker-end="url(#a)"/>
+  <text x="840" y="144" text-anchor="middle" class="l">SQL</text>
+  <line x1="782" y1="266" x2="898" y2="266" stroke="#1f3a5f" stroke-width="2" marker-end="url(#a)"/>
+  <text x="840" y="256" text-anchor="middle" class="l">OTP · mail</text>
+
+  <!-- Phones -> API -->
+  <polyline points="210,470 210,400 560,400 560,312" fill="none" stroke="#1f3a5f" stroke-width="2" marker-end="url(#a)"/>
+  <text x="372" y="392" text-anchor="middle" class="l">REST + Bearer JWT (when online): profile sync, SOS</text>
+  <line x1="630" y1="470" x2="630" y2="312" stroke="#1f3a5f" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <rect x="638" y="428" width="215" height="34" fill="#eef7ee"/>
+  <text x="642" y="442" class="l">any phone that gets internet</text>
+  <text x="642" y="457" class="l">uploads it (POST /sos/mesh)</text>
+  <polyline points="1050,470 1050,400 700,400 700,312" fill="none" stroke="#1f3a5f" stroke-width="2" marker-end="url(#a)"/>
+  <text x="875" y="392" text-anchor="middle" class="l">POST /sos/mesh + /sos/{id}/details (APC admin)</text>
+
+
+  <rect class="box" x="60" y="472" width="300" height="200" rx="12"/>
+  <text x="210" y="504" text-anchor="middle" class="t">Victim phone</text>
+  <text x="210" y="524" text-anchor="middle" class="s">INQAD mobile app (Flutter)</text>
+  <text x="210" y="558" text-anchor="middle" class="s">SOS button → outbox (SQLite)</text>
+  <text x="210" y="578" text-anchor="middle" class="s">no internet: SOS sealed for the</text>
+  <text x="210" y="598" text-anchor="middle" class="s">rescue team, signed, relayed</text>
+  <text x="210" y="628" text-anchor="middle" class="s">mode: Automatic (victim)</text>
+  <text x="210" y="648" text-anchor="middle" class="s">keys in Android Keystore</text>
+
+  <rect class="box" x="480" y="472" width="300" height="200" rx="12"/>
+  <text x="630" y="504" text-anchor="middle" class="t">Relay phone</text>
+  <text x="630" y="524" text-anchor="middle" class="s">INQAD app (Relay mode) or</text>
+  <text x="630" y="544" text-anchor="middle" class="s">Connected Relief app</text>
+  <text x="630" y="578" text-anchor="middle" class="s">receive · store · forward</text>
+  <text x="630" y="598" text-anchor="middle" class="s">cannot read the SOS (encrypted)</text>
+  <text x="630" y="628" text-anchor="middle" class="s">max 10 hops · 24 h lifetime</text>
+
+  <rect class="box" x="900" y="472" width="300" height="200" rx="12"/>
+  <text x="1050" y="504" text-anchor="middle" class="t">Rescue team phone</text>
+  <text x="1050" y="524" text-anchor="middle" class="s">Connected Relief app</text>
+  <text x="1050" y="544" text-anchor="middle" class="s">(offline_communication, Rescue)</text>
+  <text x="1050" y="578" text-anchor="middle" class="s">decrypts location + needs</text>
+  <text x="1050" y="598" text-anchor="middle" class="s">signs the delivery receipt</text>
+  <text x="1050" y="628" text-anchor="middle" class="s">uploads to the dashboard</text>
+  <text x="1050" y="648" text-anchor="middle" class="s">when it gets internet</text>
+
+  <line x1="362" y1="545" x2="478" y2="545" stroke="#c62828" stroke-width="2.5" marker-end="url(#r)"/>
+  <text x="420" y="535" text-anchor="middle" class="lr">SOS</text>
+  <line x1="478" y1="600" x2="362" y2="600" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#g)"/>
+  <text x="420" y="620" text-anchor="middle" class="lg">receipt</text>
+  <line x1="782" y1="545" x2="898" y2="545" stroke="#c62828" stroke-width="2.5" marker-end="url(#r)"/>
+  <text x="840" y="535" text-anchor="middle" class="lr">SOS</text>
+  <line x1="898" y1="600" x2="782" y2="600" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#g)"/>
+  <text x="840" y="620" text-anchor="middle" class="lg">receipt</text>
+
+  <text x="630" y="700" text-anchor="middle" class="s">BLE GATT protocol: HAVE / NEED / STORED / DELIVERED · Ed25519 signatures · X25519 + AES-GCM sealed payload</text>
+</svg>

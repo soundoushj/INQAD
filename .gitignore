@@ -1,0 +1,36 @@
+# ---- Secrets (never commit) ----
+.env
+.env.local
+.env.*.local
+*.jks
+*.keystore
+key.properties
+**/android/local.properties
+
+# ---- Leftovers from the original zip ----
+__MACOSX/
+*.zip
+.DS_Store
+
+# ---- Python (backend) ----
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+uploads/
+
+# ---- Node (website) ----
+node_modules/
+dist/
+
+# ---- Flutter / Android ----
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/android/.gradle/
+**/android/.kotlin/
+*.iml
+.idea/
+website/package-lock.json
